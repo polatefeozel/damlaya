@@ -17,33 +17,34 @@
 
 ## Neler yapar
 
-- **Toplamı gösterir:** aylık tutar, önündeki 30 gün, bir yıl ilerisine kadar ay ay takvim, aylık bütçe ve güne düşen payı
-- **Geleceği tahmin eder:** geçmiş ayların ve önündeki 6 ay yan yana; yıl sonuna kadar ne ödeyeceğin
-- **Harcamalarını yazar:** market, kahve, ulaşım gibi 16 tür; ay ay toplam, neye ne kadar gittiği, sabit giderlerle yan yana
-- **Taksit ve krediyi bilir:** kaç taksit kaldığını gösterir, sonuncusu ödenince toplamdan kendiliğinden düşer
-- **Şaşırtır:** haftanın en pahalı günü, tipik harcaman, uyurken biriken ödemeler gibi kendi kayıtlarından çıkan sayılar
-- **Ödemeyi takip eder:** "Ödedim" deyince hatırlatma susar, ayın kaç ödemesi kaldığı görünür
-- **Hatırlatır:** her kayıt için ayrı ayrı; aynı gün, 1 gün, 3 gün ya da 1 hafta önce
-- **Uyarır:** ücretsiz deneme bitmeden ve sözleşme yenilenmeden
-- **Karar vermene yardım eder:** "Ya şöyle olsa?" bir şeyden vazgeçince ya da zam gelince ne olacağını gösterir
-- **Ayrıntıyı bilir:** tutarı değişen faturalar, ortak ödemelerde kendi payın, fiyat geçmişi
-- Türkçe ve İngilizce; lira, dolar ve euro (çevrilmez, her birinin toplamı ayrıdır)
+- **Toplamı gösterir:** Ayda ortalama ne ödediğini, önümüzdeki 30 günü ve bütçenden ne kaldığını tek bakışta görürsün. Bütçe belirlersen güne ne kadar düştüğünü de söyler.
+- **Takvimde gösterir:** Hangi gün ne ödeyeceğini ay ay, bir yıl sonrasına kadar görürsün.
+- **Geleceği tahmin eder:** Geçmiş aylarınla önümüzdeki 6 ayın tahminini yan yana koyar, yıl sonuna kadar yaklaşık ne ödeyeceğini söyler.
+- **Harcamalarını toplar:** Market, kahve, ulaşım gibi 16 türde yazdığın harcamaları ay ay toplar ve paranın en çok neye gittiğini gösterir.
+- **Taksitleri ve krediyi takip eder:** Kaç taksit kaldığını gösterir. Son taksit ödenince kaydı aylık toplamdan kendiliğinden çıkarır.
+- **Ödemeleri takip eder:** "Ödedim" dediğin ödeme için artık hatırlatma gelmez. Bu ay kaç ödemen kaldığını da görürsün.
+- **Hatırlatır:** Ne zaman haber vereceğini her kayıt için ayrı seçersin: ödeme günü, 1 gün, 3 gün ya da 1 hafta önce.
+- **Önceden uyarır:** Ücretsiz deneme bitmeden ve sözleşmen yenilenmeden haber verir.
+- **Karar vermene yardım eder:** "Ya şöyle olsa?" bölümü, bir şeyden vazgeçersen ya da zam gelirse toplamının nasıl değişeceğini gösterir.
+- **Şaşırtır:** Kayıtlarından eğlenceli bilgiler çıkarır: haftanın en pahalı günü, uyurken biriken ödemeler, bu ayki harcamanın bozuk paradan kaç metrelik kule edeceği gibi.
+- **Ayrıntıları hesaba katar:** Tutarı her ay değişen faturaları, ortak ödemelerde yalnız senin payını ve eski fiyatları bilir.
+- **İki dilde ve üç para biriminde çalışır:** Türkçe ve İngilizce kullanabilirsin. Lira, dolar ve euro birbirine çevrilmez, her birinin toplamı ayrı görünür.
 
 ## Kayıtların sende kalır
 
-Hesap, reklam, izleme ve sunucu yok. Kayıtlar telefonunda durur, uygulama internetsiz çalışır. İstediğinde yedek alıp başka telefona taşırsın. Telefonunun kendi yedekleme özelliği açıksa kayıtlar o yedeğe de girebilir.
+Hesap açman gerekmez. Reklam, izleme ya da kayıtlarını toplayan bir sunucu yok. Kayıtların telefonunda durur ve uygulama internetsiz de çalışır. İstediğin zaman yedek alıp kayıtlarını başka bir telefona taşıyabilirsin. Telefonunun kendi yedekleme özelliği açıksa kayıtların o yedeğe de girebilir.
 
 ## Kurulum
 
 1. [Son sürümden](../../releases/latest) `.apk` dosyasını telefonuna indir.
-2. Dosyayı aç. Android, mağaza dışından yüklemek için izin isteyebilir ya da uyarı gösterebilir.
-3. Yeni sürümü eskisinin üstüne kur, kayıtların kalır.
+2. Dosyayı aç. Android, uygulama mağaza dışından geldiği için izin isteyebilir ya da uyarı gösterebilir.
+3. Yeni bir sürüm çıkınca eskisini silmeden üstüne kur; kayıtların kalır.
 
-Android 8 ve üstü içindir. Bu bir deneme sürümüdür; güncellemeler kendiliğinden gelmez, yenisini buradan indirirsin.
+Android 8 ve üstünde çalışır. Bu bir deneme sürümüdür; kendiliğinden güncellenmez, yeni sürümleri buradan indirirsin.
 
 ## Nasıl yapıldı
 
-Düz HTML, CSS ve JavaScript, kütüphane yok. Android paketi [Capacitor](https://capacitorjs.com) ile hazırlanır; bildirim, paylaşma ve dosya kaydetme telefonun kendi özellikleridir.
+Uygulama düz HTML, CSS ve JavaScript ile yazıldı; arayüzde ve hesaplarda hazır kütüphane kullanılmadı. Android paketi [Capacitor](https://capacitorjs.com) ile hazırlanır; bildirim, paylaşma ve dosya kaydetme için telefonun kendi özellikleri kullanılır.
 
 | Dosya | Ne yapar |
 | --- | --- |
@@ -52,26 +53,26 @@ Düz HTML, CSS ve JavaScript, kütüphane yok. Android paketi [Capacitor](https:
 | [`pencereler.js`](docs/uygulama/pencereler.js) | Ekleme, ödeme, ayarlar, yedek ve bütçe |
 | [`gelecek.js`](docs/uygulama/gelecek.js) | Geçmiş aylar, 6 aylık tahmin ve grafiği |
 | [`harcama.js`](docs/uygulama/harcama.js) | Harcamalar: türler, aylık döküm ve ekleme formu |
-| [`istatistik.js`](docs/uygulama/istatistik.js) | Şaşırtan sayıların hesapları ve alt sınırları |
-| [`eglence.js`](docs/uygulama/eglence.js) | Şaşırtan sayıların oyunlu olanları: para kulesi, harcama havası, bilmece |
-| [`sayilar.js`](docs/uygulama/sayilar.js) | Aynı sayıların çizimleri |
+| [`istatistik.js`](docs/uygulama/istatistik.js) | Şaşırtan sayıların hesapları ve her biri için gereken en az kayıt |
+| [`eglence.js`](docs/uygulama/eglence.js) | Şaşırtan sayıların eğlenceli olanları: para kulesi, harcama havası, bilmece |
+| [`sayilar.js`](docs/uygulama/sayilar.js) | Şaşırtan sayıların çizimleri |
 | [`telefon.js`](docs/uygulama/telefon.js) | Bildirim, paylaşma, dosya kaydetme |
 | [`ceviri.js`](docs/uygulama/ceviri.js) | Türkçe metinlerin İngilizcesi |
 | [`denemeler/`](denemeler/hesap.test.js) | Hesapların otomatik denemeleri: `node --test denemeler/hesap.test.js` |
 
-Birkaç karar:
+Kodu yazarken verilen birkaç karar:
 
-- Tutarlar kuruş olarak tam sayı tutulur, küsurat hatası oluşmaz.
-- Ayın 31'indeki ödeme kısa aylarda son güne çekilir, sonraki uzun ayda yeniden 31'ine döner.
-- Yedek yüklenmeden önce her alan denetlenir; bozuk dosya eldeki kayıtlara dokunmaz.
-- Harcama tahmini, tam yazılmış ayların ortancasıdır; tek bir pahalı ay tahmini şişirmez.
-- Taksit aylık toplama tam, yıl sonuna kadarki tutara yalnız kalan sayısı kadar girer. Kart ekstresi kaydedilmez: karttan yapılan alışveriş zaten harcamalarda yazar, ekstre aynı parayı ikinci kez sayardı.
-- İstatistikler az kayıtla konuşmaz: "haftanın en pahalı günü" için en az dört hafta gerekir ve tek bir büyük alışveriş sonucu belirleyemez.
-- Animasyonun her karesi yalnızca geçen süreden hesaplanır.
+- Tutarlar kuruş cinsinden tam sayı olarak tutulur, böylece küsurat hatası oluşmaz.
+- Ayın 31'indeki ödeme, kısa aylarda ayın son gününe çekilir; 31 çeken aylarda yeniden 31'inde görünür.
+- Yedek yüklenmeden önce her alan denetlenir; bozuk bir dosya mevcut kayıtları değiştirmez.
+- Harcama tahmini, baştan sona yazılmış ayların ortancasıdır (medyan); tek bir pahalı ay tahmini şişirmez.
+- Taksitin aylık tutarı toplama eklenir; yıl sonu hesabına ise yalnız kalan taksitler girer. Kredi kartı ekstresi ayrıca kaydedilmez, çünkü karttan yapılan alışverişler zaten harcamalarda durur; ekstre aynı parayı ikinci kez saydırırdı.
+- Yeterli kayıt yoksa istatistik gösterilmez: "haftanın en pahalı günü" için en az dört hafta gerekir ve tek bir büyük alışveriş sonucu belirleyemez.
+- Animasyonlar geçen süreye göre ilerler; yavaş bir telefonda da aynı sürede tamamlanır.
 
 ## Sorun ya da öneri
 
-Bir şey çalışmazsa ya da aklına bir fikir gelirse [Issues](../../issues) bölümüne yaz. Telefonunun modelini ve Android sürümünü eklersen bulmak kolaylaşır.
+Bir şey çalışmazsa ya da aklına bir fikir gelirse [Issues](../../issues) bölümüne yaz. Telefonunun modelini ve Android sürümünü de yazarsan sorunu bulmak kolaylaşır.
 
 <details>
 <summary>Android paketini kendin üretmek istersen</summary>
