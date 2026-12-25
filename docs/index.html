@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070d1c">
+<title>Damlaya</title>
+<meta name="description" content="Abonelik ve faturalarını tek yerde gör. See your subscriptions and bills in one place.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="simge-180.png">
+<meta name="apple-mobile-web-app-title" content="Damlaya">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20fill%3D%22%230d1f42%22%20d%3D%22M0%200H64V64H0Z%22/%3E%3Cpath%20fill%3D%22%237cc4ff%22%20fill-rule%3D%22evenodd%22%20transform%3D%22translate%288.500%207.500%29%20scale%28.74%29%22%20d%3D%22M50%203C52%2020%2052%2032%2050%2044A20%2019%200%201%201%2030%2023C41%2022%2048%2014%2050%203ZM30%2035A8%208%200%201%200%2030%2051A8%208%200%201%200%2030%2035Z%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="uygulama/yazi-tipi.css">
+<link rel="stylesheet" href="uygulama/stil.css">
+</head>
+<body>
+<div id="intro" aria-hidden="true"></div>
+<div class="shell">
+<header>
+  <h1><a href="#ozet" id="home" title="Damlaları yeniden izle"><svg class="wordmark" viewBox="0 12 373 100" role="img" aria-label="Damlaya"><path class="bal" fill-rule="evenodd" transform="translate(-12.7 9.6) scale(1.267)" d="M50 3C52 20 52 32 50 44A20 19 0 1 1 30 23C41 22 48 14 50 3ZM30 35A8 8 0 1 0 30 51A8 8 0 1 0 30 35Z"/><path transform="translate(57)" d="M22.5,68.5C20.2,68.5 18.5,69 17.3,70 16.2,70.9 15.6,72.4 15.6,74.5 15.6,76.6 16.3,78.1 17.8,79.2 19.3,80.2 21.6,80.7 24.6,80.7 28.3,80.7 31,80.3 32.9,79.5 34.7,78.7 35.6,77.4 35.6,75.6L35.6,68.5 22.5,68.5z M25.9,38C32.4,38 37.4,39.6 41,42.9 44.6,46.2 46.4,50.8 46.4,56.8L46.4,89.4 35.6,89.4 35.6,84.3 33.7,87C32.3,88 30.6,88.8 28.6,89.4 26.7,89.9 24.6,90.1 22.3,90.1 16.5,90.1 12.2,88.8 9.3,86.3 6.3,83.7 4.9,79.8 4.9,74.5 4.9,69.4 6.3,65.6 9.3,63.2 12.2,60.7 16.6,59.4 22.5,59.4L35.6,59.4 35.6,57.3C35.6,54.4 34.8,52.2 33.1,50.7 31.4,49.1 29.1,48.3 26,48.3 24.1,48.3 22.1,48.6 20.2,49.2 18.3,49.8 16.7,50.7 15.2,51.9L7.4,45.3C9.4,43 12,41.2 15.2,39.9 18.4,38.6 22,38 25.9,38z M85.2,38C90.6,38,94.7,39.8,97.7,43.6L100,48.2 102.7,43.9C103.7,42.7 104.9,41.6 106.2,40.7 108.7,38.9 111.6,38 114.7,38 120.2,38 124.5,39.8 127.5,43.6 130.5,47.3 132,52.5 132,59.4L132,89.4 120.4,89.4 120.4,59.4C120.4,56.1 119.6,53.6 117.9,51.8 116.3,50.1 114,49.2 111,49.2 108.2,49.2 106,50 104.4,51.7 102.9,53.4 102.1,55.9 102.1,59L102,58.5 102.1,59.4 102.1,89.4 90.5,89.4 90.5,59.4C90.5,56.1 89.7,53.6 88.1,51.8 86.5,50.1 84.2,49.2 81.2,49.2 78.3,49.2 76.1,49.9 74.5,51.5 73,53 72.2,55.2 72.2,58.1L72.2,89.4 60.5,89.4 60.5,38.7 72.2,38.7 72.2,46.3 77.1,40.5C79.4,38.8,82.1,38,85.2,38z M146.2,18.4L157.9,18.4 157.9,74.5C157.9,75.7 158.2,76.7 158.8,77.3 159.4,78 160.3,78.4 161.4,78.3L164.9,78.4 164.9,89.5 158.5,89.5C154.6,89.5 151.6,88.3 149.4,86 147.3,83.7 146.2,80.4 146.2,76.1L146.2,18.4z M189.8,68.5C187.5,68.5 185.8,69 184.6,70 183.5,70.9 182.9,72.4 183,74.5 182.9,76.6 183.7,78.1 185.2,79.2 186.7,80.2 188.9,80.7 191.9,80.7 195.6,80.7 198.4,80.3 200.2,79.5 202,78.7 202.9,77.4 202.9,75.6L202.9,68.5 189.8,68.5z M193.3,38C199.7,38 204.8,39.6 208.3,42.9 211.9,46.2 213.7,50.8 213.7,56.8L213.7,89.4 202.9,89.4 202.9,84.3 201,87C199.6,88 197.9,88.8 195.9,89.4 194,89.9 191.9,90.1 189.6,90.1 183.9,90.1 179.5,88.8 176.6,86.3 173.7,83.7 172.2,79.8 172.2,74.5 172.2,69.4 173.7,65.6 176.6,63.2 179.5,60.7 183.9,59.4 189.8,59.4L202.9,59.4 202.9,57.3C202.9,54.4 202.1,52.2 200.4,50.7 198.8,49.1 196.4,48.3 193.3,48.3 191.4,48.3 189.5,48.6 187.6,49.2 185.7,49.8 184,50.7 182.5,51.9L174.7,45.3C176.7,43 179.3,41.2 182.5,39.9 185.7,38.6 189.3,38 193.3,38z M221,38.7L232.4,38.7 244.5,71.5 255.5,38.7 266.9,38.7 244.8,101.3C243.6,104.8 241.8,107.2 239.6,108.5 237.3,109.9 234.2,110.5 230.2,110.5L227.7,110.5 227.7,99.3 230.2,99.3C231.9,99.3 233.2,98.9 234.2,98.2 235.2,97.6 236.1,96.4 236.8,94.7L239.3,87.1 221,38.7z M289.9,68.5C287.6,68.5 285.8,69 284.7,70 283.5,70.9 283,72.4 283,74.5 283,76.6 283.7,78.1 285.2,79.2 286.7,80.2 289,80.7 292,80.7 295.7,80.7 298.4,80.3 300.2,79.5 302.1,78.7 303,77.4 303,75.6L303,68.5 289.9,68.5z M293.3,38C299.8,38 304.8,39.6 308.4,42.9 312,46.2 313.8,50.8 313.8,56.8L313.8,89.4 303,89.4 303,84.3 301,87C299.6,88 297.9,88.8 296,89.4 294,89.9 291.9,90.1 289.7,90.1 283.9,90.1 279.5,88.8 276.6,86.3 273.7,83.7 272.3,79.8 272.3,74.5 272.3,69.4 273.7,65.6 276.7,63.2 279.6,60.7 284,59.4 289.8,59.4L303,59.4 303,57.3C303,54.4 302.1,52.2 300.5,50.7 298.8,49.1 296.4,48.3 293.4,48.3 291.4,48.3 289.5,48.6 287.6,49.2 285.7,49.8 284,50.7 282.6,51.9L274.8,45.3C276.7,43 279.3,41.2 282.6,39.9 285.8,38.6 289.4,38 293.3,38z"/></svg></a></h1>
+  <p class="tagline" lang="en">Every drop counts</p>
+  <nav aria-label="Sayfalar">
+    <a href="#ozet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C12 3 18.500 10 18.500 14.500A6.500 6.500 0 0 1 5.500 14.500C5.500 10 12 3 12 3Z"/></svg><span>Özet</span></a>
+    <a href="#liste"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6H20M9 12H20M9 18H20M4 6H5M4 12H5M4 18H5"/></svg><span>Liste</span></a>
+    <a href="#takvim"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6H20V20H4ZM4 10.500H20M8 3V7M16 3V7"/></svg><span>Takvim</span></a>
+    <a href="#gelecek"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V13M10 20V8M16 20V11M21 20V4"/></svg><span>Gelecek</span></a>
+  </nav>
+  <button class="link" id="gear" aria-label="Ayarlar" title="Ayarlar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7H13M19 7H20M4 17H5M11 17H20"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
+  <button class="primary" id="add" aria-label="Yeni kayıt ekle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V19M5 12H19"/></svg><span>Ekle</span></button>
+</header>
+
+<main>
+  <div class="empty" id="empty">
+    <span class="badge" aria-hidden="true"></span>
+    <h2 id="emptyTitle"></h2>
+    <p id="emptyText"></p>
+    <button class="primary" id="emptyAdd">İlk ödemeni ekle</button>
+  </div>
+
+  <div class="page" data-page="ozet">
+    <section class="scene" aria-label="Aylık özet">
+      <div class="sky" id="sky"></div>
+      <div class="pool" id="pool"><div id="water">
+      <svg class="wave" viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="true"><path id="wave"/></svg>
+      <div class="lake">
+        <div>
+          <p>Ayda ortalama</p>
+          <p class="total" id="total"></p>
+          <p class="totalMore money" id="totalMore"></p>
+          <button class="budget" id="budget" hidden>
+            <span class="meter" id="meter" role="img"><span></span></span>
+            <span id="budgetText"></span>
+          </button>
+          <p class="first" id="lakeEmpty">Göl henüz boş. Artıya dokun, ilk damlanı ekle.</p>
+        </div>
+        <dl class="facts" id="lakeFacts">
+          <div class="kind"><dt>Abonelikler</dt><dd class="money" id="subsMonthly"></dd></div>
+          <div class="kind"><dt>Faturalar</dt><dd class="money" id="billsMonthly"></dd></div>
+          <div class="kind"><dt>Harcamalar</dt><dd class="money" id="spentMonth"></dd></div>
+          <div><dt>Önümüzdeki 30 gün</dt><dd class="money" id="soon"></dd></div>
+        </dl>
+        <div id="spent" role="group" aria-label="Sabit ve değişken giderlerin" hidden>
+          <span class="ring" id="ring" aria-hidden="true"></span>
+          <span class="mixList" id="mixList"></span>
+          <div id="mixMore" role="status"></div>
+        </div>
+      </div>
+      </div></div>
+    </section>
+
+    <ul id="alerts" aria-label="Uyarılar"></ul>
+
+    <section id="fact" aria-labelledby="factTitle" hidden>
+      <button id="factOpen"><span class="factHead"><span id="factTitle">Şaşırtan sayılar</span><span>Hepsini gör</span></span><span id="factToday"></span></button>
+    </section>
+
+    <section id="week" aria-labelledby="weekTitle">
+      <div class="head">
+        <h2 id="weekTitle">Bu hafta düşecekler</h2>
+        <span class="money" id="weekTotal"></span>
+      </div>
+      <ul id="weekList"></ul>
+      <p class="sub" id="weekNone">Önümüzdeki 7 günde ödeme yok.</p>
+      <div id="progress" hidden>
+        <div class="head"><h2>Bu ayın ödemeleri</h2><span class="money" id="progressLeft"></span></div>
+        <div class="beads" id="beads" aria-hidden="true"></div>
+        <p class="sub" id="progressText"></p>
+      </div>
+    </section>
+  </div>
+
+  <div class="page" data-page="liste">
+    <section id="listHead" aria-label="Kayıtların">
+      <div class="seg" id="views" role="group" aria-label="Neleri göster">
+        <button data-view="all">Hepsi</button>
+        <button data-view="sub">Abonelikler</button>
+        <button data-view="bill">Faturalar</button>
+        <button data-view="spend">Harcamalar</button>
+      </div>
+      <ul id="list"></ul>
+      <p class="sub" id="none" style="margin-top:20px"></p>
+      <button class="spentRow" id="spentAll" hidden><span>Bu ay harcadığın</span><span class="money"></span></button>
+      <div id="spend" hidden>
+        <div class="month">
+          <button id="monthBack" aria-label="Önceki ay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5L8 12L15 19"/></svg></button>
+          <p aria-live="polite"><span id="monthName"></span><strong class="money" id="spendTotal"></strong></p>
+          <button id="monthNext" aria-label="Sonraki ay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19"/></svg></button>
+        </div>
+        <p class="sub" id="spendNone">Bu ayda harcama yok.</p>
+        <ul id="spendCats" aria-label="Türlere göre"></ul>
+        <div id="spendDays"></div>
+      </div>
+    </section>
+    <section id="paused" aria-labelledby="pausedTitle">
+      <div class="head"><h2 id="pausedTitle"></h2><span class="money" id="pausedTotal"></span></div>
+      <ul id="pausedList"></ul>
+    </section>
+  </div>
+
+  <div class="page" data-page="takvim">
+    <section id="calendar" aria-labelledby="calTitle">
+      <div class="calHead">
+        <button class="step" id="calPrev" aria-label="Önceki ay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5L8 12L15 19"/></svg></button>
+        <div aria-live="polite"><h2 id="calTitle"></h2><span class="money" id="calTotal"></span></div>
+        <button class="step" id="calNext" aria-label="Sonraki ay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19"/></svg></button>
+      </div>
+      <div class="cal" id="cal"></div>
+      <div class="pays" id="dayPays"><div class="head"><h2 id="dayTitle"></h2><span class="money" id="dayTotal"></span></div><ul id="dayList"></ul></div>
+      <p class="sub" id="calNone">Bu ay ödeme yok.</p>
+      <button class="link" id="ics">Takvime aktar</button>
+    </section>
+  </div>
+
+  <div class="page" data-page="gelecek">
+    <section id="chart" aria-labelledby="chartTitle">
+      <div class="head"><h2 id="chartTitle">Geçmişten geleceğe</h2></div>
+      <div class="seg" id="chartCurs" role="group" aria-label="Grafiğin para birimi"></div>
+      <div class="panel" id="chartPanel">
+        <div class="legend" id="legend"></div>
+        <div class="chart" id="plotWrap">
+          <div class="axis" id="axis" aria-hidden="true"></div>
+          <div class="plot" id="plot"></div>
+          <div class="months" id="months" aria-hidden="true"></div>
+          <div id="tip" hidden></div>
+        </div>
+      </div>
+      <p class="result" id="yearEnd"><strong id="yearSum"></strong><span id="yearText"></span></p>
+      <p class="chartNote" id="chartNote"></p>
+    </section>
+
+    <section id="rare" aria-labelledby="rareTitle">
+      <div class="head"><h2 id="rareTitle">Her ay olmayanlar</h2></div>
+      <ul id="rareList"></ul>
+    </section>
+
+    <section id="whatif" class="whatif" aria-labelledby="whatifTitle">
+      <div class="head"><h2 id="whatifTitle">Ya şöyle olsa?</h2></div>
+      <div class="panel">
+        <p style="margin:0">Vazgeçmeyi düşündüklerine dokun:</p>
+        <div class="chips" id="chips"></div>
+        <label for="hike"><span>Kalanlara ortalama zam gelirse</span><output id="hikeOut" for="hike"></output></label>
+        <input type="range" id="hike" min="0" max="100" step="5" value="0">
+        <p class="result" aria-live="polite"><strong id="whatNew"></strong><span id="whatText"></span></p>
+      </div>
+    </section>
+  </div>
+</main>
+
+</div>
+
+<dialog id="dialog" aria-labelledby="dialogTitle">
+  <div class="top"><h2 id="dialogTitle"></h2><button type="button" class="close" id="cancel" aria-label="Vazgeç"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg></button></div>
+  <p class="sub" id="detail"></p>
+  <fieldset class="kinds" id="kinds" aria-label="Türü">
+    <label><input type="radio" name="kind" value="sub"><span>Abonelik</span></label>
+    <label><input type="radio" name="kind" value="bill"><span>Fatura</span></label>
+    <label><input type="radio" name="kind" value="part"><span>Taksit</span></label>
+    <label><input type="radio" name="kind" value="spend"><span>Harcama</span></label>
+  </fieldset>
+  <form id="spendForm" novalidate hidden>
+    <div class="group">
+      <div class="item sum">
+        <label for="spendPrice">Tutar</label>
+        <input id="spendPrice" inputmode="decimal" autocomplete="off" placeholder="99,90">
+        <select id="spendCur" aria-label="Para birimi"><option value="TRY">₺</option><option value="USD">$</option><option value="EUR">€</option></select>
+      </div>
+    </div>
+    <div class="catGrid" id="catGrid" role="group" aria-label="Harcamanın türü"></div>
+    <div class="group">
+      <div class="item"><label for="spendDate">Tarih</label><input id="spendDate" type="date" min="2000-01-01"></div>
+      <div class="item"><label for="spendNote">Not</label><input id="spendNote" maxlength="60" autocomplete="off" placeholder="İstersen yaz"></div>
+    </div>
+    <div class="bar">
+      <p class="error" id="spendError" role="alert"></p>
+      <div class="actions">
+        <button type="button" class="danger" id="spendRemove">Sil</button>
+        <button type="submit" class="primary">Kaydet</button>
+      </div>
+    </div>
+  </form>
+  <form id="form" novalidate>
+    <div class="quick" id="quick" role="group" aria-label="Hızlı seç"></div>
+    <div class="group">
+      <div class="item who">
+        <button type="button" id="logoPick" aria-label="Kendi logonu seç" title="Kendi logonu seç"><span id="logoPreview"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6V18M6 12H18"/></svg></button>
+        <input id="name" maxlength="60" autocomplete="off" aria-label="Adı" placeholder="Adını yaz">
+        <button type="button" class="link" id="logoClear">Logoyu kaldır</button>
+        <input type="file" id="logoFile" accept="image/*" hidden>
+      </div>
+      <div class="item sum">
+        <label for="price" id="priceLabel"></label>
+        <input id="price" inputmode="decimal" autocomplete="off" placeholder="99,90">
+        <select id="cur" aria-label="Para birimi"><option value="TRY">₺</option><option value="USD">$</option><option value="EUR">€</option></select>
+      </div>
+      <p class="note" id="curLocked">Geçmiş ödemesi ya da eski fiyatı olan kaydın para birimi değişmez.</p>
+      <label class="item" id="hikeField"><span>Eski fiyatı geçmişe yaz</span><input type="checkbox" role="switch" id="isHike" checked></label>
+    </div>
+    <div class="group">
+      <div id="countField">
+        <div class="item"><label for="count">Kalan taksit</label><input id="count" type="number" inputmode="numeric" min="1" max="360" step="1" placeholder="6"></div>
+        <p class="note">Kart taksidi ya da banka kredisi. Sonuncusu ödenince toplamından kendiliğinden düşer.</p>
+      </div>
+      <div class="item" id="cycleField"><label for="cycle">Ne sıklıkla</label>
+        <select id="cycle">
+          <option value="week">Haftada bir</option>
+          <option value="month">Ayda bir</option>
+          <option value="two">2 ayda bir</option>
+          <option value="quarter">3 ayda bir</option>
+          <option value="half">6 ayda bir</option>
+          <option value="year">Yılda bir</option>
+        </select>
+      </div>
+      <div class="item"><label for="date" id="dateLabel">Sonraki ödeme</label><input id="date" type="date" min="2000-01-01" max="2100-12-31"></div>
+      <div id="leadRow">
+        <div class="item"><label for="lead">Hatırlat</label><select id="lead"><option value="-1">Kapalı</option><option value="0">Aynı gün</option><option value="1">1 gün önce</option><option value="3">3 gün önce</option><option value="7">1 hafta önce</option></select></div>
+        <p class="note" id="leadNote" role="status"></p>
+      </div>
+      <div id="autoField">
+        <label class="item"><span>Otomatik ödeniyor</span><input type="checkbox" role="switch" id="auto"></label>
+        <p class="note" id="autoText">Günü geçince ödenmiş sayılır, "Ödedim" demen gerekmez.</p>
+      </div>
+      <label class="item" id="trialField"><span>Ücretsiz deneme</span><input type="checkbox" role="switch" id="trial"></label>
+      <div id="variesField">
+        <label class="item"><span>Tutarı her seferinde değişiyor</span><input type="checkbox" role="switch" id="varies"></label>
+        <p class="note" id="variesText">Tahmini bir tutar yaz. Ödedikçe gerçeğini girersin, hesap son 3 ödemenin ortalamasını kullanır.</p>
+      </div>
+    </div>
+    <div class="group" id="payGroup"><button type="button" class="item" id="payOpen"><span>Ödemeler</span><span class="value" id="payInfo"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19"/></svg></button></div>
+    <details class="group more" id="more">
+      <summary class="item"><span>Diğer ayrıntılar</span><svg class="turn" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19"/></svg></summary>
+      <div class="item"><label for="people">Kaç kişi ödüyorsunuz?<small>Tutarın tamamını yaz, hesaba yalnızca senin payın girer.</small></label><input id="people" type="number" inputmode="numeric" min="1" max="20" step="1" placeholder="1"></div>
+      <div class="item" id="usesField"><label for="uses">Ayda kaç kez kullanıyorsun?<small>Her kullanımın sana kaça geldiğini gösterir.</small></label><input id="uses" type="number" inputmode="numeric" min="0" max="999" step="1" placeholder="8"></div>
+      <div class="item" id="renewField"><label for="renew">Sözleşme yenileme<small>Kira gibi yıllık sözleşmelerde 60 gün kala uyarır.</small></label><input id="renew" type="date" min="2000-01-01" max="2100-12-31"></div>
+      <label class="item"><span>Durdurdum ya da iptal ettim</span><input type="checkbox" role="switch" id="isPaused"></label>
+      <div class="past" id="priceHistory">
+        <p class="sub">Eski fiyatlar</p>
+        <ul class="history" id="priceList"></ul>
+      </div>
+    </details>
+    <div class="bar">
+      <p class="error" id="error" role="alert"></p>
+      <div class="actions">
+        <button type="button" class="danger" id="remove">Sil</button>
+        <button type="submit" class="primary">Kaydet</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="payDialog" aria-labelledby="payTitle">
+  <h2 id="payTitle"></h2>
+  <form id="payForm" novalidate>
+    <div class="field">
+      <label for="payWhen">Hangi ödeme</label>
+      <select id="payWhen"></select>
+    </div>
+    <div class="field">
+      <label for="payPrice" id="payLabel"></label>
+      <input id="payPrice" inputmode="decimal" autocomplete="off" placeholder="412,50">
+    </div>
+    <p class="error" id="payError" role="alert"></p>
+    <div class="actions">
+      <button type="button" id="payCancel">Vazgeç</button>
+      <button type="submit" class="primary">Kaydet</button>
+    </div>
+    <div id="payHistory">
+      <p class="sub" style="margin:0 0 4px">Girdiğin son ödemeler</p>
+      <ul class="history" id="payList"></ul>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="settings" aria-labelledby="settingsTitle">
+  <div class="top"><h2 id="settingsTitle">Ayarlar</h2><button class="close" id="settingsClose" aria-label="Kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg></button></div>
+  <div class="group">
+    <button class="item" id="budgetEdit"><span>Aylık bütçe</span><span class="value" id="budgetInfo"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19"/></svg></button>
+    <div id="remindRow">
+      <label class="item"><span>Ödeme hatırlatmaları</span><input type="checkbox" role="switch" id="remind"></label>
+      <p class="error" id="remindNote" role="status"></p>
+    </div>
+  </div>
+  <div class="group">
+    <div class="item"><span>Dil</span><div class="seg" id="langs" role="group" aria-label="Dil"><button data-lang="tr" lang="tr">Türkçe</button><button data-lang="en" lang="en">English</button></div></div>
+    <div class="item"><label for="base">Para birimi</label><select id="base"><option value="TRY">Türk lirası (₺)</option><option value="USD">Dolar ($)</option><option value="EUR">Euro (€)</option></select></div>
+  </div>
+  <p class="hint">Farklı para birimleri çevrilmez, ayrı ayrı toplanır.</p>
+  <div class="group">
+    <button class="item" id="backupOpen"><span>Yedek</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19"/></svg></button>
+    <button class="item" id="install" hidden><span>Uygulamayı yükle</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19"/></svg></button>
+    <a class="item" href="gizlilik.html"><span>Gizlilik</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19"/></svg></a>
+  </div>
+  <div class="group" id="wipeGroup">
+    <button class="item red" id="wipeOpen"><span>Tüm kayıtları sil</span></button>
+  </div>
+  <div class="foot"></div>
+</dialog>
+
+<dialog id="wipeDialog" aria-labelledby="wipeTitle">
+  <div class="top"><h2 id="wipeTitle">Tüm kayıtlar silinsin mi?</h2></div>
+  <div class="sheet">
+    <p id="wipeText"></p>
+    <button id="wipeBackup">Önce yedek indir</button>
+    <p id="wipeNote" role="status"></p>
+    <button class="red full" id="wipe">Tümünü sil</button>
+    <button id="wipeCancel">Vazgeç</button>
+  </div>
+  <div class="foot"></div>
+</dialog>
+
+<dialog id="backupDialog" aria-labelledby="backupTitle">
+  <div class="top"><h2 id="backupTitle">Yedek</h2><button class="close" id="backupClose" aria-label="Kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg></button></div>
+  <div class="sheet">
+    <p>Kayıtların yalnızca bu cihazda durur. Telefon değiştirirken ya da uygulamayı silmeden önce yedek al.</p>
+    <p id="moneyInfo" role="status"></p>
+    <button class="primary" id="backup">Yedek indir</button>
+    <button id="backupSend" hidden>Yedek gönder</button>
+    <button id="restore">Yedekten yükle</button>
+    <input type="file" id="file" accept=".json,application/json" hidden>
+  </div>
+  <div class="foot"></div>
+</dialog>
+
+<dialog id="factsDialog" aria-labelledby="factsTitle">
+  <div class="top"><h2 id="factsTitle">Şaşırtan sayılar</h2><button class="close" id="factsClose" aria-label="Kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg></button></div>
+  <ul id="factList"></ul>
+  <button id="factMore">Daha fazla göster</button>
+  <p class="sub">Hepsi kendi kayıtlarından hesaplanır. Kayıtların arttıkça yenileri çıkar.</p>
+  <div class="foot"></div>
+</dialog>
+
+<dialog id="budgetDialog" aria-labelledby="budgetTitle">
+  <h2 id="budgetTitle">Aylık bütçe</h2>
+  <form id="budgetForm" novalidate>
+    <div class="field">
+      <label for="budgetPrice" id="budgetLabel"></label>
+      <input id="budgetPrice" inputmode="decimal" autocomplete="off" placeholder="5.000">
+      <p class="sub" style="margin:0">Aboneliklerin, faturaların ve bu ayki harcamaların bütçeden düşer. Kaldırmak için boş bırak.</p>
+      <p class="sub" id="budgetOther" style="margin:0"></p>
+    </div>
+    <p class="error" id="budgetError" role="alert"></p>
+    <div class="actions">
+      <button type="button" id="budgetCancel">Vazgeç</button>
+      <button type="submit" class="primary">Kaydet</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" role="status" hidden><span id="toastText"></span><button id="undo">Geri al</button></div>
+
+<script src="uygulama/ceviri.js"></script>
+<script src="uygulama/hesap.js"></script>
+<script src="uygulama/markalar.js"></script>
+<script src="uygulama/sayfalar.js"></script>
+<script src="uygulama/pencereler.js"></script>
+<script src="uygulama/harcama.js"></script>
+<script src="uygulama/istatistik.js"></script>
+<script src="uygulama/eglence.js"></script>
+<script src="uygulama/sayilar.js"></script>
+<script src="uygulama/gelecek.js"></script>
+<script src="uygulama/telefon.js"></script>
+<script src="uygulama/acilis.js"></script>
+<script>
+/* İnternetsiz açılsın ve tarayıcı kayıtları kendiliğinden silmesin. */
+if ('serviceWorker' in navigator && !window.Capacitor) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+</script>
+</body>
+</html>

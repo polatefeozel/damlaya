@@ -1,0 +1,16 @@
+{
+  "appId": "app.damlaya",
+  "appName": "Damlaya",
+  "webDir": "www",
+  "backgroundColor": "#070d1c",
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_damlaya",
+      "iconColor": "#7CC4FF"
+    },
+    "SystemBars": {
+      "style": "DARK",
+      "initialViewportFitValueHint": "cover"
+    }
+  }
+}

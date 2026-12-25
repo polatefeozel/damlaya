@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070d1c">
+<title>Damlaya: tarayıcıda dene</title>
+<link rel="icon" href="simge-192.png">
+<script>
+/* Dar ekranda çerçeveye gerek yok: uygulama doğrudan açılır. */
+if (innerWidth < 700) location.replace('./');
+</script>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; gap: clamp(32px, 7vw, 110px); padding: 24px; background: #070d1c; color: #d3dff2; font: 1.0625rem/1.55 "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 340px; }
+  h1 { margin: 0 0 12px; font-size: 1.9rem; line-height: 1.2; }
+  p { margin: 0 0 20px; }
+  .note { margin: 20px 0 0; color: #93a4c4; font-size: .9375rem; }
+  button, a.button { display: block; width: 100%; margin-top: 10px; padding: 13px 20px; border: 1px solid #24345a; border-radius: 26px 5px 26px 26px; background: #17243f; color: #d3dff2; font: inherit; text-align: center; text-decoration: none; cursor: pointer; }
+  button.main { border-color: #7cc4ff; background: #7cc4ff; color: #061226; font-weight: 700; }
+  button:hover, a.button:hover { filter: brightness(1.12); }
+  :focus-visible { outline: 3px solid #7cc4ff; outline-offset: 3px; }
+  [hidden] { display: none !important; }
+  iframe { flex: none; width: 400px; height: min(820px, calc(100vh - 48px)); border: 10px solid #1c2b4b; border-radius: 46px; background: #070d1c; }
+  @media (max-width: 859px) { body { flex-direction: column; } main { max-width: 400px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1 data-en="Try Damlaya in your browser">Damlaya'yı tarayıcıda dene</h1>
+  <p data-en="This is the real app at phone size. Tap around, add a payment, see your lake fill up.">Bu, uygulamanın kendisi, telefon boyutunda. Gez, bir ödeme ekle, gölün dolduğunu gör.</p>
+  <button class="main" id="sample" data-en="Fill with sample entries">Örnek kayıtlarla doldur</button>
+  <a class="button" id="android" hidden data-en="Download for Android">Android için indir</a>
+  <p class="note" data-en="What you enter stays in this browser. Payment reminders work in the Android version.">Yazdıkların yalnız bu tarayıcıda durur. Ödeme hatırlatmaları Android sürümünde çalışır.</p>
+</main>
+<iframe id="app" src="./" title="Damlaya"></iframe>
+<script>
+'use strict';
+const KEY = 'abonelik-takipcisi', $ = id => document.getElementById(id), app = $('app');
+const read = k => { try { return localStorage.getItem(k); } catch { return null; } };
+
+/* Dil uygulamanınkiyle aynıdır; uygulamada değiştirilince burası da değişir. */
+const texts = [...document.querySelectorAll('[data-en]')].map(e => ({ e, tr: e.textContent, en: e.dataset.en }));
+const english = () => { const v = read(KEY + '-dil'); return v ? v === 'en' : !/^tr\b/i.test(navigator.language); };
+function refresh() {
+  const en = english();
+  document.documentElement.lang = en ? 'en' : 'tr';
+  for (const t of texts) t.e.textContent = en ? t.en : t.tr;
+  let any = true; try { any = ['', '-harcama'].some(x => JSON.parse(read(KEY + x) || '[]').length > 0); } catch {}
+  $('sample').hidden = any; /* girilmiş kayıtların üstüne yazılmaz */
+}
+addEventListener('storage', refresh);
+
+const day = n => { const d = new Date(); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+/* Bugünden n gün sonraki ödemenin m ay öncesi ya da sonrası. */
+const monthOff = (n, m) => { const d = new Date(day(n) + 'T00:00'), last = new Date(d.getFullYear(), d.getMonth() + m + 1, 0).getDate(), x = new Date(d.getFullYear(), d.getMonth() + m, Math.min(d.getDate(), last)); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); };
+$('sample').onclick = () => {
+  const en = english(), cur = en ? { cur: 'USD' } : {};
+  const list = [
+    ['Kira', 'Rent', 1800000, 95000, 9, { kind: 'bill' }], ['Elektrik', 'Electricity', 64000, 6800, 4, { kind: 'bill', varies: true }],
+    ['İnternet', 'Internet', 52000, 4500, 14, { kind: 'bill' }], ['Spor salonu', 'Gym', 120000, 3900, 2, {}],
+    ['Müzik', 'Music', 9900, 1199, 6, {}], ['Dizi ve film', 'Films and series', 22990, 1549, 19, { people: 2 }], ['Dil kursu', 'Language course', 34900, 1299, 5, { trial: true }],
+    ['Telefon taksidi', 'Phone instalment', 220000, 15000, 11, { kind: 'bill', auto: true, date: monthOff(11, -3), count: 6 }], ['Banka kredisi', 'Bank loan', 410000, 32000, 17, { kind: 'bill', auto: true, date: monthOff(17, -7), count: 24 }]
+  ].map(([tr, eng, lira, dollar, n, more], i) => ({ id: 'ornek-' + i, name: en ? eng : tr, price: en ? dollar : lira, cycle: 'month', date: day(n), ...cur, ...more,
+    ...(!more.trial && !more.count && { paid: [6, 5, 4, 3, 2, 1].map(m => ({ due: monthOff(n, -m), price: en ? dollar : lira })) }) }));
+  /* Altı aylık örnek harcama; istatistikler ve geçmiş aylar da dolu görünsün diye. */
+  const spent = Array.from({ length: 180 }, (_, i) => i).flatMap(i => [
+    i % 2 === 0 && ['kahve', 9500 + i % 5 * 1500, 420 + i % 5 * 40], i % 4 === 1 && ['market', 42000 + i % 7 * 4000, 2600 + i % 7 * 300], [5, 6].includes(new Date(day(-i)).getDay()) && ['yemek', 58000 + i % 3 * 9000, 2800 + i % 3 * 500],
+    i % 5 === 2 && ['ulasim', 3500, 275], i === 6 && ['giyim', 329900, 12900], i === 17 && ['eglence', 45000, 1800], i === 38 && ['saglik', 62000, 2400]
+  ].filter(Boolean).map(([cat, lira, dollar], n) => ({ id: 'harcama-' + i + '-' + n, price: en ? dollar : lira, cat, date: day(-i), ...cur })));
+  try {
+    localStorage.setItem(KEY + '-para', JSON.stringify({ base: en ? 'USD' : 'TRY', budget: en ? 'USD' : 'TRY' }));
+    localStorage.setItem(KEY, JSON.stringify(list));
+    localStorage.setItem(KEY + '-harcama', JSON.stringify(spent));
+  } catch { return; }
+  app.contentWindow.location.reload(); refresh();
+};
+/* Telefonda kaydırma çubuğu görünmez; çerçevede de görünmesin. */
+app.onload = () => { try { const s = app.contentDocument.createElement('style'); s.textContent = 'html { scrollbar-width: none; scrollbar-gutter: auto; }'; app.contentDocument.head.append(s); } catch {} refresh(); };
+
+/* GitHub Pages adresinden (ad.github.io/depo) indirme sayfası bulunur. */
+const user = /^([\w-]+)\.github\.io$/.exec(location.hostname);
+if (user) { $('android').href = 'https://github.com/' + user[1] + '/' + location.pathname.split('/')[1] + '/releases/latest'; $('android').hidden = false; }
+refresh();
+</script>
+</body>
+</html>
