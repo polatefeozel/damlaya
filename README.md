@@ -2,7 +2,7 @@
 
 # Damlaya
 
-**Aboneliklerine ve faturalarına ayda toplam ne kadar ödüyorsun?** Damlaya hepsini bir araya getirir ve ödeme günü gelmeden haber verir. Her ödeme bir damla, aylık toplamın bir göl; adı da "Damlaya damlaya göl olur" atasözünden geliyor.
+**Damlaya damlaya göl olur.** Aboneliklerin, faturaların, taksitlerin ve günlük harcamaların tek yerde; paranın her ay nereye damladığını gör, hiçbir ödemeyi kaçırma. Uygulamada her ödeme bir damla, aylık toplamın da bir göl.
 
 [**Tarayıcıda dene**](https://polatefeozel.github.io/damlaya/dene.html) · [**Android için indir**](../../releases/latest) · [English](#english)
 
@@ -91,7 +91,7 @@ cd android
 
 ## English
 
-**How much do you pay for subscriptions and bills each month?** Damlaya brings them together and reminds you before a payment is due. Every payment is a drop and your monthly total is a lake. The name comes from a Turkish proverb: *drop by drop, a lake forms.*
+**Every drop counts.** Your subscriptions, bills, instalments and daily spending in one place: see where your money goes each month and never miss a payment. Every payment is a drop and your monthly total is a lake. The name comes from a Turkish proverb: *drop by drop, a lake forms.*
 
 [**Try it in your browser**](https://polatefeozel.github.io/damlaya/dene.html) · [**Download for Android**](../../releases/latest)
 
