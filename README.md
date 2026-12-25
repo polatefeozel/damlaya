@@ -10,7 +10,7 @@
 <img src="ekranlar/tr-1-ozet.png" width="250" alt="Özet: bulutlardan düşen damlalar ve aylık toplamı gösteren göl">
 <img src="ekranlar/tr-2-liste.png" width="250" alt="Liste: abonelikler ve faturalar">
 <img src="ekranlar/tr-5-harcamalar.png" width="250" alt="Harcamalar: ayın toplamı ve türlere göre dağılımı">
-<img src="ekranlar/tr-6-sayilar.png" width="250" alt="Şaşırtan sayılar: haftanın en pahalı günü ve tahmin sorusu">
+<img src="ekranlar/tr-6-sayilar.png" width="250" alt="Şaşırtan sayılar: ayın harcaması kadar bozuk para kulesi ve tahmin sorusu">
 <img src="ekranlar/tr-3-takvim.png" width="250" alt="Takvim: ayın ödeme günleri">
 <img src="ekranlar/tr-4-gelecek.png" width="250" alt="Gelecek: geçmiş aylar ve önümüzdeki 6 ayın tahmini">
 </p>
