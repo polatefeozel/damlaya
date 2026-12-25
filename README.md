@@ -44,7 +44,7 @@ Android 8 ve üstünde çalışır. Bu bir deneme sürümüdür; kendiliğinden 
 
 ## Nasıl yapıldı
 
-Uygulama düz HTML, CSS ve JavaScript ile yazıldı; arayüzde ve hesaplarda hazır kütüphane kullanılmadı. Android paketi [Capacitor](https://capacitorjs.com) ile hazırlanır; bildirim, paylaşma ve dosya kaydetme için telefonun kendi özellikleri kullanılır.
+Uygulama düz HTML, CSS ve JavaScript ile yazıldı; arayüzde ve hesaplarda hazır kütüphane kullanılmadı. Android paketi [Capacitor](https://capacitorjs.com) ve onun resmî eklentileriyle hazırlanır. Yedeği telefonda seçilen yere kaydeden küçük bölüm Java ile yazıldı.
 
 | Dosya | Ne yapar |
 | --- | --- |
@@ -58,6 +58,7 @@ Uygulama düz HTML, CSS ve JavaScript ile yazıldı; arayüzde ve hesaplarda haz
 | [`sayilar.js`](docs/uygulama/sayilar.js) | Şaşırtan sayıların çizimleri |
 | [`telefon.js`](docs/uygulama/telefon.js) | Bildirim, paylaşma, dosya kaydetme |
 | [`ceviri.js`](docs/uygulama/ceviri.js) | Türkçe metinlerin İngilizcesi |
+| [`FileSavePlugin.java`](android/android/app/src/main/java/app/damlaya/FileSavePlugin.java) | Android'de dosyayı seçilen yere kaydetme |
 | [`denemeler/`](denemeler/hesap.test.js) | Hesapların otomatik denemeleri: `node --test denemeler/hesap.test.js` |
 
 Kodu yazarken verilen birkaç karar:
@@ -118,7 +119,7 @@ cd android
 
 **Install:** download the `.apk` from the [latest release](../../releases/latest) and open it on Android 8 or later. Android may ask for permission or show a warning because it comes from outside the store. This is a test version and does not update itself.
 
-**How it's built:** plain HTML, CSS and JavaScript with no libraries, packaged for Android with Capacitor. The code is in [`docs/uygulama`](docs/uygulama); date, money and reminder calculations have automated tests (`node --test denemeler/hesap.test.js`).
+**How it's built:** the interface and calculations are plain HTML, CSS and JavaScript with no libraries. The Android package uses Capacitor and its official plugins, plus a small piece of Java that saves backups where you choose. The code is in [`docs/uygulama`](docs/uygulama); date, money and reminder calculations have automated tests (`node --test denemeler/hesap.test.js`).
 
 **Problems or ideas:** open an [issue](../../issues) with your phone model and Android version.
 
