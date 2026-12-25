@@ -82,7 +82,7 @@ function playful(now, { add, near, pct, times, ago, face, mine, cur, regular }) 
     const letters = new Map();
     for (const s of regular) { const l = [...s.name.trim()][0].toLocaleUpperCase(LOCALE); if (/\p{L}/u.test(l)) letters.set(l, [...(letters.get(l) || []), s]); }
     const [letter, own] = [...letters].map(([l, list]) => [l, list, addUp(list.map(yearlyCost))]).sort((a, b) => b[2] - a[2])[0] || [];
-    if (letter) add('harf', letter, say('Alfabenin sana en pahalı harfi. Bu harfle başlayanlar ayda {m}: {x}.', { m: near(addUp(own.map(yearlyCost)) / 12, MAIN), x: own.slice(0, 3).map(s => s.name).join(', ') }), { art: { type: 'logos', list: own.map(face), k: own.length } });
+    if (letter) add('harf', letter, say('Alfabede sana en pahalıya gelen harf. Bu harfle başlayanlar ayda {m}: {x}.', { m: near(addUp(own.map(yearlyCost)) / 12, MAIN), x: own.slice(0, 3).map(s => s.name).join(', ') }), { art: { type: 'logos', list: own.map(face), k: own.length } });
   }
   const until = budget && budgetCur === MAIN ? Math.ceil(perMonth / budget * 30) : 0;
   if (until >= 3 && until <= 29) add('butcegun', say('{n}. gün', { n: until }), say('Bütçeni 30 güne eşit bölsen, ayın bu gününe kadarı düzenli ödemelerine gidiyor. Sonrası senin.'), { art: { type: 'thirty', n: until } });
@@ -106,7 +106,7 @@ function playful(now, { add, near, pct, times, ago, face, mine, cur, regular }) 
   const busyDays = [...new Set(pays.map(x => daysBetween(now, x.d)).filter(n => n < 30))];
   if (busyDays.length >= 3) {
     const edges = [-1, ...busyDays, 30], rest = edges.slice(1).map((b, i) => ({ from: edges[i] + 1, len: b - edges[i] - 1 })).reduce((x, y) => y.len > x.len ? y : x);
-    if (rest.len >= 5) add('tatil', say('{n} gün', { n: rest.len }), say('Önündeki 30 günün en uzun ödemesiz arası: {a} - {b}. Cüzdanın tatile çıkabilir.', { a: date(ago(-rest.from)), b: date(ago(-(rest.from + rest.len - 1))) }),
+    if (rest.len >= 5) add('tatil', say('{n} gün', { n: rest.len }), say('Önümüzdeki 30 günde ödemesiz geçen en uzun ara: {a} - {b}. Cüzdanın tatile çıkabilir.', { a: date(ago(-rest.from)), b: date(ago(-(rest.from + rest.len - 1))) }),
       { art: { type: 'days', days: Array.from({ length: 30 }, (_, i) => addUp(pays.filter(x => daysBetween(now, x.d) === i).map(x => priceOf(x.s)))), from: rest.from, len: rest.len } });
   }
   const whole = Math.floor(Math.round(perMonth) / 100);

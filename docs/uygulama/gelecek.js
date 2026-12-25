@@ -76,7 +76,7 @@ function renderFuture(now) {
   const ahead = data.filter(m => m.when > 0), flat = !o.spendStart && ahead.length > 0 && ahead.every(m => m.total === ahead[0].total) && !data.some(m => m.when < 0 && m.total !== ahead[0].total);
   $('chartPanel').hidden = flat;
   const notes = [];
-  if (flat) notes.push(say('Önündeki her ay aynı: {m}. Harcamalarını da yazarsan aylarını burada kıyaslarsın.', { m: money(ahead[0].total) }));
+  if (flat) notes.push(say('Önümüzdeki ayların hepsi aynı: {m}. Harcamalarını da yazarsan aylarını burada karşılaştırabilirsin.', { m: money(ahead[0].total) }));
   else if (o.range) notes.push(say('Harcama tahmini tam aylarının ortancası: {m}. Bugüne kadar {a} ile {b} arasında oynadı.', { m: round(o.guess), a: round(o.range[0]), b: round(o.range[1]) }));
   else if (o.guess) notes.push(say('Harcama tahmini ayda {m}. Kayıtların arttıkça isabeti artar.', { m: round(o.guess) }));
   else if (o.spendStart) notes.push(say('Harcama tahmini için iki haftalık kayıt gerekiyor.'));

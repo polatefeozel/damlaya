@@ -264,7 +264,7 @@ const pageNow = () => PAGES.includes(location.hash.slice(1)) ? location.hash.sli
 const EMPTY = {
   liste: ['Listen boş', 'Eklediğin abonelikler, faturalar ve harcamalar burada sıralanır.'],
   takvim: ['Takvimin boş', 'Ödeme günlerin bu takvimde görünür.'],
-  gelecek: ['Gelecek henüz boş', 'Geçmiş ayların ve önündeki ayların tahmini burada çıkar. Bir şeyden vazgeçersen ne kalacağını da burada denersin.']
+  gelecek: ['Gelecek henüz boş', 'Geçmiş ayların ve önümüzdeki ayların tahmini burada görünür. Bir şeyden vazgeçersen ne kadar tasarruf edeceğini de burada görebilirsin.']
 };
 function showPage() {
   const page = pageNow();

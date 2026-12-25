@@ -1,5 +1,5 @@
 /* Önce internetten tazesini ister, bağlantı yoksa son kaydedilen hâli açar. */
-const CACHE = 'damlaya-50a721ed6a';
+const CACHE = 'damlaya-b0876d04a4';
 const FILES = ['./', 'uygulama/acilis.js', 'uygulama/ceviri.js', 'uygulama/eglence.js', 'uygulama/gelecek.js', 'uygulama/harcama.js', 'uygulama/hesap.js', 'uygulama/istatistik.js', 'uygulama/markalar.js', 'uygulama/pencereler.js', 'uygulama/sayfalar.js', 'uygulama/sayilar.js', 'uygulama/stil.css', 'uygulama/telefon.js', 'uygulama/yazi-tipi.css', 'gizlilik.html', 'manifest.webmanifest', 'simge-192.png', 'simge-512.png'];
 
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));

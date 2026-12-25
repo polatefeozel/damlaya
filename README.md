@@ -32,7 +32,7 @@
 
 ## Kayıtların sende kalır
 
-Hesap açman gerekmez. Reklam, izleme ya da kayıtlarını toplayan bir sunucu yok. Kayıtların telefonunda durur ve uygulama internetsiz de çalışır. İstediğin zaman yedek alıp kayıtlarını başka bir telefona taşıyabilirsin. Telefonunun kendi yedekleme özelliği açıksa kayıtların o yedeğe de girebilir.
+Hesap açman gerekmez. Reklam, izleme ya da kayıtlarını toplayan bir sunucu yok. Kayıtların telefonunda durur ve uygulama internetsiz de çalışır. İstediğin zaman yedek alıp kayıtlarını başka bir telefona taşıyabilirsin. Telefonunun kendi yedekleme özelliği açıksa kayıtların o yedeğe de girebilir. Ayrıntılar [gizlilik politikasında](https://polatefeozel.github.io/damlaya/gizlilik.html).
 
 ## Kurulum
 
@@ -115,7 +115,7 @@ cd android
 - A separate reminder for each entry, plus warnings before free trials end and contracts renew
 - "What if?" shows what changes if you cancel something or a price goes up
 - Turkish and English; lira, dollars and euros with separate totals
-- No account, ads, tracking or server. Your entries stay on your phone and the app works offline. If your phone's own backup is on, they may be included in it.
+- No account, ads, tracking or server. Your entries stay on your phone and the app works offline. If your phone's own backup is on, they may be included in it. See the [privacy policy](https://polatefeozel.github.io/damlaya/gizlilik.html#en).
 
 **Install:** download the `.apk` from the [latest release](../../releases/latest) and open it on Android 8 or later. Android may ask for permission or show a warning because it comes from outside the store. This is a test version and does not update itself.
 

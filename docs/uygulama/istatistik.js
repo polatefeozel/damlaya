@@ -69,7 +69,7 @@ function facts(now) {
     if (length >= 7 && late.length >= 8 && rank.length === 3 && rank[0][1] >= rank[1][1] * 1.1)
       add('tahmin', say('Tahmin et'), say('Son {n} günde en çok neye para harcadın?', { n: length }), { guess: { options: rank.map(r => r[0]).sort(), right: rank[0][0], big: pct(rank[0][1] / addUp(prices) * 100), sum: near(rank[0][1], cur) } });
     const t = spendTrend(now);
-    if (t && Math.abs(t.change) >= 15) add('gecenay', pct(Math.abs(t.change)), say(t.change > 0 ? 'Geçen ayın ilk {n} gününden bu kadar fazla harcadın. Bu ay {a}, geçen ay {b}.' : 'Geçen ayın ilk {n} gününden bu kadar az harcadın. Bu ay {a}, geçen ay {b}.', { n: t.n, a: near(t.a, cur), b: near(t.b, cur) }), { art: { type: 'pair', rows: [[say('Bu ay'), t.a, near(t.a, cur)], [say('Geçen ay'), t.b, near(t.b, cur)]] } });
+    if (t && Math.abs(t.change) >= 15) add('gecenay', pct(Math.abs(t.change)), say(t.change > 0 ? 'Geçen ayın ilk {n} gününe göre bu kadar fazla harcadın. Bu ay {a}, geçen ay {b}.' : 'Geçen ayın ilk {n} gününe göre bu kadar az harcadın. Bu ay {a}, geçen ay {b}.', { n: t.n, a: near(t.a, cur), b: near(t.b, cur) }), { art: { type: 'pair', rows: [[say('Bu ay'), t.a, near(t.a, cur)], [say('Geçen ay'), t.b, near(t.b, cur)]] } });
     const month = mine.filter(x => x.date.startsWith(iso(now).slice(0, 7))), big = month.reduce((x, y) => !x || y.price > x.price ? y : x, null);
     if (month.length >= 5) {
       const share = big.price / addUp(month.map(x => x.price)) * 100;
@@ -91,7 +91,7 @@ function facts(now) {
     }
     if (plain.length >= 2 && bill) {
       const many = addUp(plain.map(yearlyCost)) / (yearlyCost(bill) / 12);
-      if (many >= 1) add('fatura', times(many), say('Bir yıllık aboneliklerin, {x} kaydının aylık tutarının bu kadarı.', { x: bill.name }), { art: { type: 'icons', s: face(bill), count: many } });
+      if (many >= 1) add('fatura', times(many), say('Aboneliklerinin yıllık tutarı, {x} kaydının bir aylık tutarının bu kadarı.', { x: bill.name }), { art: { type: 'icons', s: face(bill), count: many } });
     }
     add('uyku', near(year / 365 / 3, MAIN), say('Sen 8 saat uyurken ödemelerin bu kadar birikiyor.'), { art: { type: 'moon' } });
     add('sayac', '', say('Gece yarısından beri düzenli ödemelerine giden pay. Şu an da artıyor.'), { live: year / 365 / 86400, cur: MAIN });
